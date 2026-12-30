@@ -45,7 +45,7 @@ An impression is one time that Google shows the article to someone. The first tw
 | Less than one impression a day | Review the topic, the title and the text | 3,916 | 97.6% |
 | One or more a day | Wait | 16,759 | 55.4% |
 
-*Not found* means no clicks from Google between day 29 and day 56. It happened to two out of three articles of that month. The rule detects 52.9% of them, and ordering by impressions alone, 46.8%. Its reasons and its mistakes are in [ML‑07](work/notebooks/w04_baseline_score.ipynb).
+*Not found* means no clicks from Google between day 29 and day 56. It happened to two out of three articles of that month. The rule detects 52.9% of them, and ordering by impressions alone, 46.8%. Its reasons and its mistakes are in [ML‑07](work/notebooks/w04_baseline_score.ipynb). In the nine months that I checked, the second group stays between 95% and 98%, and the first one moves more, from 74% to 96%.
 
 ## Why 28 days
 
@@ -56,7 +56,9 @@ An impression is one time that Google shows the article to someone. The first tw
   <img src="docs/img/en/days-light.svg" alt="Lost articles that the model detects: 34% after 7 days, 44% after 14, 48% after 21 and 54% after 28" width="100%">
 </picture></p>
 
-In the eight months used to choose the model, each week of waiting detects more. I had guessed 14 days, and it did not hold. June 2026 is still closed, for the final test.
+In the eight months used to choose the model, each week of waiting detects more. I had guessed 14 days, and it did not hold. The rule needs the wait too: on day 28 it detects 13.5 points more than on day 21.
+
+After 7 days the model detects more than the rule, so it could give a first warning. June 2026 is still closed, to test both things.
 
 ## The model that fell short
 
@@ -81,8 +83,9 @@ It got 2.4, so the rule stays. The bars show how much each result can change wit
 | ML‑04 | [The data contract](work/notebooks/w03_data_contract.ipynb) | What is known on day 28, and what a leak from the future looks like |
 | ML‑07 | [The rule](work/notebooks/w04_baseline_score.ipynb) | Three actions, and the ten groups of articles to check first |
 | ML‑08 | [The model against the rule](work/notebooks/w05_model.ipynb) | 9.8 points ahead where it was chosen, 2.4 in the closed month |
+| ML‑09 | [The audit](work/notebooks/w06_validation_audit.ipynb) | 28 days to decide, and maybe 7 for a first warning |
 
-ML‑09 to ML‑12 and the capstone are in progress.
+ML‑10 to ML‑12 and the capstone are in progress.
 
 ## How it was measured
 

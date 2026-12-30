@@ -45,7 +45,7 @@ Una impresión es una vez que Google le muestra el artículo a alguien. Los dos 
 | Menos de una impresión por día | Revisar el tema, el título y el texto | 3.916 | 97,6% |
 | Una o más por día | Esperar | 16.759 | 55,4% |
 
-*No encontrado* quiere decir sin clics desde Google entre el día 29 y el 56. Les pasó a dos de cada tres artículos de ese mes. La regla detecta el 52,9% de ellos, y ordenar solo por impresiones, el 46,8%. Sus motivos y sus errores están en [ML‑07](work/notebooks/w04_baseline_score.ipynb).
+*No encontrado* quiere decir sin clics desde Google entre el día 29 y el 56. Les pasó a dos de cada tres artículos de ese mes. La regla detecta el 52,9% de ellos, y ordenar solo por impresiones, el 46,8%. Sus motivos y sus errores están en [ML‑07](work/notebooks/w04_baseline_score.ipynb). En los nueve meses que miré, el segundo grupo va de 95% a 98% y el primero cambia más, de 74% a 96%.
 
 ## Por qué 28 días
 
@@ -56,7 +56,9 @@ Una impresión es una vez que Google le muestra el artículo a alguien. Los dos 
   <img src="docs/img/es/days-light.svg" alt="Artículos perdidos que detecta el modelo: 34% con 7 días, 44% con 14, 48% con 21 y 54% con 28" width="100%">
 </picture></p>
 
-En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. Junio de 2026 sigue cerrado, para la prueba final.
+En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. La regla también necesita la espera: el día 28 detecta 13,5 puntos más que el 21.
+
+Con 7 días el modelo detecta más que la regla, y podría servir como primer aviso. Junio de 2026 sigue cerrado, para probar las dos cosas.
 
 ## El modelo que no alcanzó
 
@@ -83,8 +85,9 @@ Están en inglés, como las consignas.
 | ML‑04 | [El contrato de datos](work/notebooks/w03_data_contract.ipynb) | Qué se sabe el día 28, y cómo se ve una fuga del futuro |
 | ML‑07 | [La regla](work/notebooks/w04_baseline_score.ipynb) | Tres acciones, y los diez grupos de artículos para revisar primero |
 | ML‑08 | [El modelo contra la regla](work/notebooks/w05_model.ipynb) | 9,8 puntos arriba donde se eligió, 2,4 en el mes cerrado |
+| ML‑09 | [La auditoría](work/notebooks/w06_validation_audit.ipynb) | 28 días para decidir, y quizás 7 para un primer aviso |
 
-ML‑09 a ML‑12 y el capstone están en curso.
+ML‑10 a ML‑12 y el capstone están en curso.
 
 ## Cómo se midió
 
