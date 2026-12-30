@@ -1,0 +1,119 @@
+<div align="center">
+
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/name-dark.svg"><img src="docs/img/name-light.svg" alt="FlyRank ML Lab" height="165"></picture></h1>
+
+### ¿Cuántos días hay que mirar un artículo nuevo para saber si alguien lo va a encontrar?
+
+Por ahora, 28.<br>Una división dice qué artículos revisar primero, y a un modelo con 32 datos no le alcanzó para ganarle.
+
+<a href="work/notebooks/w05_model.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/test-link-dark.svg"><img src="docs/img/es/test-link-light.svg" alt="Leer la prueba" height="46"></picture></a>
+<a href="https://colab.research.google.com/github/wolkowyski/flyrank-ml-lab/blob/main/work/notebooks/w01_research_question.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/colab-dark.svg"><img src="docs/img/es/colab-light.svg" alt="Abrir en Colab" height="46"></picture></a>
+
+93.482 artículos, 75 variantes del modelo y un mes cerrado para la prueba.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/python-dark.svg"><img src="docs/img/stack/python-light.svg" alt="Python" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/jupyter-dark.svg"><img src="docs/img/stack/jupyter-light.svg" alt="Jupyter" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/duckdb-dark.svg"><img src="docs/img/stack/duckdb-light.svg" alt="DuckDB" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/pandas-dark.svg"><img src="docs/img/stack/pandas-light.svg" alt="pandas" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/numpy-dark.svg"><img src="docs/img/stack/numpy-light.svg" alt="NumPy" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/scikitlearn-dark.svg"><img src="docs/img/stack/scikitlearn-light.svg" alt="scikit-learn" height="34"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/matplotlib-dark.svg"><img src="docs/img/stack/matplotlib-light.svg" alt="Matplotlib" height="34"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/huggingface-dark.svg"><img src="docs/img/stack/huggingface-light.svg" alt="Hugging Face" height="34"></picture>
+
+<a href="https://github.com/wolkowyski/flyrank-ml-lab/actions/workflows/smoke-test.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/tests-dark.svg"><img src="docs/img/es/tests-light.svg" alt="Pruebas" height="34"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/license-dark.svg"><img src="docs/img/es/license-light.svg" alt="Licencia MIT" height="34"></picture></a>
+
+[English](README.md) · **Español**
+
+</div>
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/rule-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/es/rule-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/rule-dark.svg">
+  <img src="docs/img/es/rule-light.svg" alt="Tres artículos en sus primeros 28 días. El primero tuvo 28 impresiones desde el día 1, o sea 1 por día, y va segundo en la revisión. El segundo tuvo las mismas 28 desde el día 22, o sea 4 por día, y va tercero. El que nunca se vio va primero" width="100%">
+</picture></p>
+
+## La regla
+
+> Dividí las impresiones de los primeros 28 días por los días que pasaron desde que el artículo apareció en el buscador. Los más bajos van primero.
+
+Una impresión es una vez que Google le muestra el artículo a alguien. Los dos primeros de arriba tienen las mismas 28, y la regla los distingue.
+
+| En sus primeros 28 días | Qué hacer | Artículos, marzo de 2026 | No encontrados después |
+|---|---|:---:|:---:|
+| Nunca se vio | Revisar que esté publicado | 3.728 | 88,8% |
+| Menos de una impresión por día | Revisar el tema, el título y el texto | 3.916 | 97,6% |
+| Una o más por día | Esperar | 16.759 | 55,4% |
+
+*No encontrado* quiere decir sin clics desde Google entre el día 29 y el 56. Les pasó a dos de cada tres artículos de ese mes. La regla detecta el 52,9% de ellos, y ordenar solo por impresiones, el 46,8%. Sus motivos y sus errores están en [ML‑07](work/notebooks/w04_baseline_score.ipynb).
+
+## Por qué 28 días
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/days-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/es/days-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/days-dark.svg">
+  <img src="docs/img/es/days-light.svg" alt="Artículos perdidos que detecta el modelo: 34% con 7 días, 44% con 14, 48% con 21 y 54% con 28" width="100%">
+</picture></p>
+
+En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. Junio de 2026 sigue cerrado, para la prueba final.
+
+## El modelo que no alcanzó
+
+Lo elegí entre 75 variantes, y en los ocho meses usados para elegirlo detectó más que la regla. Antes de abrir un último mes escribí cuánto necesitaba para quedarse: 5 puntos más.
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/test-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/es/test-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/test-dark.svg">
+  <img src="docs/img/es/test-light.svg" alt="En los ocho meses usados para elegirlo, el modelo detecta 9,8 puntos más que la regla, con un intervalo de 4,6 a 16,2. En enero de 2026, abierto una sola vez, 2,4 puntos, de -5,1 a 17,1. Hacían falta 5" width="100%">
+</picture></p>
+
+Sacó 2,4, así que queda la regla. Las barras muestran cuánto puede cambiar cada resultado con otros clientes. La prueba entera está en [ML‑08](work/notebooks/w05_model.ipynb).
+
+## Los notebooks
+
+Están en inglés, como las consignas.
+
+| Tarea | Notebook | Qué salió |
+|---|---|---|
+| ML‑01 | [Primera mirada](notebooks/01_first_look_and_discovery.ipynb) y [un modelo que se puede leer](notebooks/02_your_first_readable_model.ipynb) | Las páginas chicas disparan el 32% de las alertas y pierden el 0,7% del tráfico |
+| ML‑02 | [La pregunta](work/notebooks/w01_research_question.ipynb) | Con menos de 100 impresiones en el primer mes, el 89% no tuvo clics en el segundo |
+| ML‑03 | [La pregunta como tarea](work/notebooks/w02_ml_task_framing.ipynb) | Una lista ordenada, con un tope a sus errores |
+| ML‑04 | [El contrato de datos](work/notebooks/w03_data_contract.ipynb) | Qué se sabe el día 28, y cómo se ve una fuga del futuro |
+| ML‑07 | [La regla](work/notebooks/w04_baseline_score.ipynb) | Tres acciones, y los diez grupos de artículos para revisar primero |
+| ML‑08 | [El modelo contra la regla](work/notebooks/w05_model.ipynb) | 9,8 puntos arriba donde se eligió, 2,4 en el mes cerrado |
+
+ML‑09 a ML‑12 y el capstone están en curso.
+
+## Cómo se midió
+
+- Son 93.482 artículos, y a cada uno le pone nota un modelo que nunca vio a su cliente.
+- Los datos se arman dos veces, la segunda con una copia que termina el día 28. Si un solo artículo cambia, el notebook se corta.
+- Cada orden puede señalar por error la misma parte de artículos buenos, del 1% al 20%, y el resultado es el promedio. Cualquier orden saca 10,5.
+
+## Lo que no dice
+
+- Los datos traen el día en que se creó el artículo, y no el día en que se publicó. Uno publicado tarde se ve igual que uno que nadie encuentra.
+- El 11% de los que nunca se vieron se encontró después. Por eso la acción es mirar la página, y no borrarla.
+- El modelo casi nunca encuentra a los artículos que tenían clics y dejaron de tenerlos.
+- Son conteos observados. No dicen por qué un artículo no se encuentra, ni cómo ordena Google las páginas.
+
+## Usarlo
+
+Los notebooks de ML‑01 a ML‑03 usan una muestra que viene con el repositorio, y no piden cuenta.
+
+```bash
+git clone https://github.com/wolkowyski/flyrank-ml-lab.git
+cd flyrank-ml-lab
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyter lab
+```
+
+Los demás leen la base completa, con un token de Hugging Face: los pasos están en [SETUP.md](SETUP.md).
+
+## Quién hizo qué
+
+Soy Braian Wolkowyski, estudiante de Ingeniería en Sistemas de Información en la UTN FRRe, Argentina. Este es mi trabajo para el track de machine learning de la pasantía de FlyRank. Un asistente de IA escribió buena parte del código y de los textos. Yo elegí la pregunta y los criterios, y corrí todos los notebooks que leen la base completa.
+
+`scripts/`, `data/`, `skills/` y las guías de `docs/` vienen de la [plantilla de FlyRank](https://github.com/flyrank-bih/flyrank-ml-internship-starter), con licencia [MIT](LICENSE). Los datos no están bajo MIT: siguen [DATA_USE.md](DATA_USE.md).
