@@ -4,12 +4,12 @@
 
 ### ¿Cuántos días hay que mirar un artículo nuevo para saber si alguien lo va a encontrar?
 
-Por ahora, 28.<br>Una división dice qué artículos revisar primero, y a un modelo con 32 datos no le alcanzó para ganarle.
+28.<br>Una división dice qué artículos revisar primero, y un modelo con 32 datos no se ganó el lugar.
 
-<a href="work/notebooks/w05_model.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/test-link-dark.svg"><img src="docs/img/es/test-link-light.svg" alt="Leer la prueba" height="46"></picture></a>
+<a href="work/notebooks/capstone.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/test-link-dark.svg"><img src="docs/img/es/test-link-light.svg" alt="Leer la prueba" height="46"></picture></a>
 <a href="https://colab.research.google.com/github/wolkowyski/flyrank-ml-lab/blob/main/work/notebooks/w01_research_question.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/colab-dark.svg"><img src="docs/img/es/colab-light.svg" alt="Abrir en Colab" height="46"></picture></a>
 
-93.482 artículos, 75 variantes del modelo y un mes cerrado para la prueba.
+118.955 artículos, 75 variantes del modelo y dos meses cerrados, abiertos una sola vez.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/python-dark.svg"><img src="docs/img/stack/python-light.svg" alt="Python" height="34"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/jupyter-dark.svg"><img src="docs/img/stack/jupyter-light.svg" alt="Jupyter" height="34"></picture>
@@ -45,7 +45,7 @@ Una impresión es una vez que Google le muestra el artículo a alguien. Los dos 
 | Menos de una impresión por día | Revisar el tema, el título y el texto | 3.916 | 97,6% |
 | Una o más por día | Esperar | 16.759 | 55,4% |
 
-*No encontrado* quiere decir sin clics desde Google entre el día 29 y el 56. Les pasó a dos de cada tres artículos de ese mes. La regla detecta el 52,9% de ellos, y ordenar solo por impresiones, el 46,8%. Sus motivos y sus errores están en [ML‑07](work/notebooks/w04_baseline_score.ipynb). En los nueve meses que miré, el segundo grupo va de 95% a 98% y el primero cambia más, de 74% a 96%.
+*No encontrado* quiere decir sin clics desde Google entre el día 29 y el 56. Les pasó a dos de cada tres artículos de ese mes. La regla detecta el 52,9% de ellos, y ordenar solo por impresiones, el 46,8%. Sus motivos y sus errores están en [ML‑07](work/notebooks/w04_baseline_score.ipynb). En los nueve meses que miré, y en la prueba final, el segundo grupo va de 95% a 98% y el primero cambia más, de 74% a 96%.
 
 ## Por qué 28 días
 
@@ -58,7 +58,7 @@ Una impresión es una vez que Google le muestra el artículo a alguien. Los dos 
 
 En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. La regla también necesita la espera: el día 28 detecta 13,5 puntos más que el 21.
 
-Con 7 días el modelo detecta más que la regla, y podría servir como primer aviso. Junio de 2026 sigue cerrado, para probar las dos cosas.
+Junio de 2026 fue el último mes cerrado. Ahí la regla ganó 11,2 puntos en la última semana, así que la espera se sostiene. Con 7 días el modelo le sacó 7,5 puntos a la regla, con un intervalo de -7,8 a 23,4, así que el primer aviso no quedó probado. Las dos pruebas están en el [capstone](work/notebooks/capstone.ipynb).
 
 ## El modelo que no alcanzó
 
@@ -87,12 +87,13 @@ Están en inglés, como las consignas.
 | ML‑08 | [El modelo contra la regla](work/notebooks/w05_model.ipynb) | 9,8 puntos arriba donde se eligió, 2,4 en el mes cerrado |
 | ML‑09 | [La auditoría](work/notebooks/w06_validation_audit.ipynb) | 28 días para decidir, y quizás 7 para un primer aviso |
 | ML‑10 | [El plan semanal](work/notebooks/w07_action_playbook.ipynb) | Qué abre primero un editor, con 8,4 aciertos de cada 10 en los meses pasados |
+| Capstone | [La prueba final](work/notebooks/capstone.ipynb) | Los 28 días se sostuvieron en junio, y el aviso del día 7 no quedó probado |
 
-ML‑11, ML‑12 y el capstone están en curso.
+ML‑11 y ML‑12 están en curso.
 
 ## Cómo se midió
 
-- Son 93.482 artículos, y a cada uno le pone nota un modelo que nunca vio a su cliente.
+- Son 118.955 artículos, y a cada uno le pone nota un modelo que nunca vio a su cliente.
 - Los datos se arman dos veces, la segunda con una copia que termina el día 28. Si un solo artículo cambia, el notebook se corta.
 - Cada orden puede señalar por error la misma parte de artículos buenos, del 1% al 20%, y el resultado es el promedio. Cualquier orden saca 10,5.
 

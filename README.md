@@ -4,12 +4,12 @@
 
 ### How many days do you have to watch a new article to know if anyone will find it?
 
-28 so far.<br>One division says which articles to review first, and a model with 32 inputs did not beat it by enough.
+28.<br>One division says which articles to review first, and a model with 32 inputs did not earn its place.
 
-<a href="work/notebooks/w05_model.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/test-link-dark.svg"><img src="docs/img/en/test-link-light.svg" alt="Read the test" height="46"></picture></a>
+<a href="work/notebooks/capstone.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/test-link-dark.svg"><img src="docs/img/en/test-link-light.svg" alt="Read the test" height="46"></picture></a>
 <a href="https://colab.research.google.com/github/wolkowyski/flyrank-ml-lab/blob/main/work/notebooks/w01_research_question.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/colab-dark.svg"><img src="docs/img/en/colab-light.svg" alt="Open in Colab" height="46"></picture></a>
 
-93,482 articles, 75 variants of the model and one closed month for the test.
+118,955 articles, 75 variants of the model and two closed months, opened once each.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/python-dark.svg"><img src="docs/img/stack/python-light.svg" alt="Python" height="34"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/jupyter-dark.svg"><img src="docs/img/stack/jupyter-light.svg" alt="Jupyter" height="34"></picture>
@@ -45,7 +45,7 @@ An impression is one time that Google shows the article to someone. The first tw
 | Less than one impression a day | Review the topic, the title and the text | 3,916 | 97.6% |
 | One or more a day | Wait | 16,759 | 55.4% |
 
-*Not found* means no clicks from Google between day 29 and day 56. It happened to two out of three articles of that month. The rule detects 52.9% of them, and ordering by impressions alone, 46.8%. Its reasons and its mistakes are in [ML‑07](work/notebooks/w04_baseline_score.ipynb). In the nine months that I checked, the second group stays between 95% and 98%, and the first one moves more, from 74% to 96%.
+*Not found* means no clicks from Google between day 29 and day 56. It happened to two out of three articles of that month. The rule detects 52.9% of them, and ordering by impressions alone, 46.8%. Its reasons and its mistakes are in [ML‑07](work/notebooks/w04_baseline_score.ipynb). In the nine months that I checked, and in the final test, the second group stays between 95% and 98%, and the first one moves more, from 74% to 96%.
 
 ## Why 28 days
 
@@ -58,7 +58,7 @@ An impression is one time that Google shows the article to someone. The first tw
 
 In the eight months used to choose the model, each week of waiting detects more. I had guessed 14 days, and it did not hold. The rule needs the wait too: on day 28 it detects 13.5 points more than on day 21.
 
-After 7 days the model detects more than the rule, so it could give a first warning. June 2026 is still closed, to test both things.
+June 2026 was the last closed month. There the rule gained 11.2 points in the last week, so the wait holds. After 7 days the model was 7.5 points ahead of the rule, with an interval from -7.8 to 23.4, so a first warning is not proven. Both tests are in the [capstone](work/notebooks/capstone.ipynb).
 
 ## The model that fell short
 
@@ -85,12 +85,13 @@ It got 2.4, so the rule stays. The bars show how much each result can change wit
 | ML‑08 | [The model against the rule](work/notebooks/w05_model.ipynb) | 9.8 points ahead where it was chosen, 2.4 in the closed month |
 | ML‑09 | [The audit](work/notebooks/w06_validation_audit.ipynb) | 28 days to decide, and maybe 7 for a first warning |
 | ML‑10 | [The weekly plan](work/notebooks/w07_action_playbook.ipynb) | What an editor opens first, with 8.4 needed reviews of each 10 in the past months |
+| Capstone | [The final test](work/notebooks/capstone.ipynb) | 28 days held in June, and the warning of day 7 was not proven |
 
-ML‑11, ML‑12 and the capstone are in progress.
+ML‑11 and ML‑12 are in progress.
 
 ## How it was measured
 
-- 93,482 articles, and each one is scored by a model that never saw its client.
+- 118,955 articles, and each one is scored by a model that never saw its client.
 - The inputs are built twice, the second time with a copy of the data that ends on day 28. If one article changes, the notebook stops.
 - Every order may take the same share of good articles by mistake, from 1% to 20%, and the result is the average. Any order gets 10.5.
 
