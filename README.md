@@ -84,8 +84,9 @@ It got 2.4, so the rule stays. The bars show how much each result can change wit
 | ML‑07 | [The rule](work/notebooks/w04_baseline_score.ipynb) | Three actions, and the ten groups of articles to check first |
 | ML‑08 | [The model against the rule](work/notebooks/w05_model.ipynb) | 9.8 points ahead where it was chosen, 2.4 in the closed month |
 | ML‑09 | [The audit](work/notebooks/w06_validation_audit.ipynb) | 28 days to decide, and maybe 7 for a first warning |
+| ML‑10 | [The weekly plan](work/notebooks/w07_action_playbook.ipynb) | What an editor opens first, with 8.4 needed reviews of each 10 in the past months |
 
-ML‑10 to ML‑12 and the capstone are in progress.
+ML‑11, ML‑12 and the capstone are in progress.
 
 ## How it was measured
 

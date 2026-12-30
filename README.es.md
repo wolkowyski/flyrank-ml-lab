@@ -86,8 +86,9 @@ Están en inglés, como las consignas.
 | ML‑07 | [La regla](work/notebooks/w04_baseline_score.ipynb) | Tres acciones, y los diez grupos de artículos para revisar primero |
 | ML‑08 | [El modelo contra la regla](work/notebooks/w05_model.ipynb) | 9,8 puntos arriba donde se eligió, 2,4 en el mes cerrado |
 | ML‑09 | [La auditoría](work/notebooks/w06_validation_audit.ipynb) | 28 días para decidir, y quizás 7 para un primer aviso |
+| ML‑10 | [El plan semanal](work/notebooks/w07_action_playbook.ipynb) | Qué abre primero un editor, con 8,4 aciertos de cada 10 en los meses pasados |
 
-ML‑10 a ML‑12 y el capstone están en curso.
+ML‑11, ML‑12 y el capstone están en curso.
 
 ## Cómo se midió
 
