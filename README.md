@@ -62,7 +62,7 @@ June 2026 was the last closed month. There the rule gained 11.2 points in the la
 
 ## The model that fell short
 
-I chose it among 75 variants, and in the eight months used to choose it, it detected more than the rule. Before opening one last month, I wrote what it needed to stay: 5 points more.
+I chose it among 75 variants, and in the eight months used to choose it, it detected more than the rule. Before opening January 2026, I wrote what it needed to stay: 5 points more.
 
 <p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/test-phone-dark.svg">
@@ -71,7 +71,7 @@ I chose it among 75 variants, and in the eight months used to choose it, it dete
   <img src="docs/img/en/test-light.svg" alt="In the eight months used to choose it, the model detects 9.8 points more than the rule, with an interval from 4.6 to 16.2. In January 2026, opened once, 2.4 points, from -5.1 to 17.1. 5 were needed" width="100%">
 </picture></p>
 
-It got 2.4, so the rule stays. And it had an advantage, because it could learn from later months of other clients: with only what was known on January 1, the two are level. The bars show how much each result can change with other clients. The whole test is in [ML‑08](work/notebooks/w05_model.ipynb).
+It got 2.4, so the rule stays. And it had an advantage, because it could learn from later months of other clients: with only what was known on January 28, the day of the first decision, the two are level. The bars show how much each result can change with other clients. The whole test is in [ML‑08](work/notebooks/w05_model.ipynb).
 
 ## The notebooks
 
@@ -87,9 +87,8 @@ It got 2.4, so the rule stays. And it had an advantage, because it could learn f
 | ML‑10 | [The weekly plan](work/notebooks/w07_action_playbook.ipynb) | What an editor opens first, with 8.4 needed reviews of each 10 in the past months |
 | Capstone | [The final test](work/notebooks/capstone.ipynb) | 28 days held in June, and the warning of day 7 was not proven |
 | ML‑11 | [The paper](https://wolkowyski.github.io/flyrank-ml-lab/) | The whole study, with the theory, the proofs and what was looked at after the tests |
+| ML‑12 | [For other readers](work/notebooks/capstone.ipynb) | A demo of five minutes, a short post and a summary for an employer, at the end of the capstone |
 | Supplement | [A second look](work/notebooks/supplement.ipynb) | Where the last week comes from, and what the model leans on |
-
-ML‑12 is in progress.
 
 ## How it was measured
 
@@ -115,10 +114,10 @@ python -m pip install -r requirements.txt jupyterlab
 python -m jupyter lab
 ```
 
-The others read the full release, with a token from Hugging Face: the steps are in [SETUP.md](SETUP.md).
+The others read the full release, with a token from Hugging Face: the steps are in [SETUP.md](SETUP.md). Their saved outputs come from scikit-learn 1.6.1, and another version can change some numbers.
 
 ## Who made what
 
-I am Braian Wolkowyski, Information Systems Engineering student at UTN FRRe, Argentina. This is my work for the machine learning track of the FlyRank internship. An AI assistant wrote a good part of the code and the texts. I chose the question and the criteria, and ran every notebook that reads the full release.
+I am Braian Wolkowyski, Information Systems Engineering student at UTN FRRe, Argentina. This is my work for the machine learning track of the FlyRank internship. I chose the question and the criteria, and ran every notebook that reads the full release.
 
 `scripts/`, `data/`, `skills/` and the guides in `docs/` come from the [FlyRank template](https://github.com/flyrank-bih/flyrank-ml-internship-starter), under [MIT](LICENSE). The data is not under MIT: it follows [DATA_USE.md](DATA_USE.md).

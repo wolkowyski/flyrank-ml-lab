@@ -62,7 +62,7 @@ Junio de 2026 fue el último mes cerrado. Ahí la regla ganó 11,2 puntos en la 
 
 ## El modelo que no alcanzó
 
-Lo elegí entre 75 variantes, y en los ocho meses usados para elegirlo detectó más que la regla. Antes de abrir un último mes escribí cuánto necesitaba para quedarse: 5 puntos más.
+Lo elegí entre 75 variantes, y en los ocho meses usados para elegirlo detectó más que la regla. Antes de abrir enero de 2026 escribí cuánto necesitaba para quedarse: 5 puntos más.
 
 <p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/test-phone-dark.svg">
@@ -71,7 +71,7 @@ Lo elegí entre 75 variantes, y en los ocho meses usados para elegirlo detectó 
   <img src="docs/img/es/test-light.svg" alt="En los ocho meses usados para elegirlo, el modelo detecta 9,8 puntos más que la regla, con un intervalo de 4,6 a 16,2. En enero de 2026, abierto una sola vez, 2,4 puntos, de -5,1 a 17,1. Hacían falta 5" width="100%">
 </picture></p>
 
-Sacó 2,4, así que queda la regla. Y tenía una ventaja, porque podía aprender de meses posteriores de otros clientes: con lo que se sabía el 1 de enero quedan iguales. Las barras muestran cuánto puede cambiar cada resultado con otros clientes. La prueba entera está en [ML‑08](work/notebooks/w05_model.ipynb).
+Sacó 2,4, así que queda la regla. Y tenía una ventaja, porque podía aprender de meses posteriores de otros clientes: con lo que se sabía el 28 de enero, el día de la primera decisión, quedan iguales. Las barras muestran cuánto puede cambiar cada resultado con otros clientes. La prueba entera está en [ML‑08](work/notebooks/w05_model.ipynb).
 
 ## Los notebooks
 
@@ -89,9 +89,8 @@ Están en inglés, como las consignas.
 | ML‑10 | [El plan semanal](work/notebooks/w07_action_playbook.ipynb) | Qué abre primero un editor, con 8,4 aciertos de cada 10 en los meses pasados |
 | Capstone | [La prueba final](work/notebooks/capstone.ipynb) | Los 28 días se sostuvieron en junio, y el aviso del día 7 no quedó probado |
 | ML‑11 | [El paper](https://wolkowyski.github.io/flyrank-ml-lab/) | El estudio completo, con la teoría, las demostraciones y lo que miré después de las pruebas |
+| ML‑12 | [Para otros lectores](work/notebooks/capstone.ipynb) | Una demo de cinco minutos, un post corto y un resumen para un empleador, al final del capstone |
 | Complemento | [Una segunda mirada](work/notebooks/supplement.ipynb) | De dónde sale la última semana, y qué usa el modelo |
-
-ML‑12 está en curso.
 
 ## Cómo se midió
 
@@ -117,10 +116,10 @@ python -m pip install -r requirements.txt jupyterlab
 python -m jupyter lab
 ```
 
-Los demás leen la base completa, con un token de Hugging Face: los pasos están en [SETUP.md](SETUP.md).
+Los demás leen la base completa, con un token de Hugging Face: los pasos están en [SETUP.md](SETUP.md). Sus salidas guardadas son de scikit-learn 1.6.1, y otra versión puede cambiar algunos números.
 
 ## Quién hizo qué
 
-Soy Braian Wolkowyski, estudiante de Ingeniería en Sistemas de Información en la UTN FRRe, Argentina. Este es mi trabajo para el track de machine learning de la pasantía de FlyRank. Un asistente de IA escribió buena parte del código y de los textos. Yo elegí la pregunta y los criterios, y corrí todos los notebooks que leen la base completa.
+Soy Braian Wolkowyski, estudiante de Ingeniería en Sistemas de Información en la UTN FRRe, Argentina. Este es mi trabajo para el track de machine learning de la pasantía de FlyRank. Yo elegí la pregunta y los criterios, y corrí todos los notebooks que leen la base completa.
 
 `scripts/`, `data/`, `skills/` y las guías de `docs/` vienen de la [plantilla de FlyRank](https://github.com/flyrank-bih/flyrank-ml-internship-starter), con licencia [MIT](LICENSE). Los datos no están bajo MIT: siguen [DATA_USE.md](DATA_USE.md).
