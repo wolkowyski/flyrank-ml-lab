@@ -35,7 +35,7 @@ The data is the FlyRank internship warehouse: daily search counts from January 2
 | `trend_direction` and `trend_pct` | They belong to the starter data, where they define its label. This question has another outcome, and no input uses them |
 | Client and article identifiers | Only to join and to split. The model cannot see them |
 
-For six creation days of the final test, every input was built again from a copy of the data that ends on the day of the decision. The 4,200 articles of those days gave the same inputs after each of the four waits. No client is on both sides of the split. `work/` has totals and no row of data, and the clients appear as letters.
+For six creation days of the final test, every input was built again from a copy of the data that ends on the day of the decision. The 4,200 articles of those days gave the same inputs after each of the four waits. No client is on both sides of the split. `work/` has totals and a few single articles as examples, with no name, address or identifier, and the clients appear as letters.
 
 ## 3. Baseline
 
@@ -82,13 +82,13 @@ It cannot see the name of the client, the address or the text of the article, or
 
 The intervals are of 95% and draw the clients again, because the articles of one client are alike.
 
-**What the errors look like.** The model was almost sure about articles that were never seen, or almost never, and that were found later. It was not worried about articles with 6 to 11 clicks in their first month that got none after. The rule misses another kind: 8,486 of the 17,274 not found articles had one impression a day or more, or clicks, so they were in the group that waits.
+**What the errors look like.** In January, the model was almost sure about articles that were never seen, or almost never, and that were found later. It was not worried about articles with 6 to 11 clicks in their first month that got none after. In the final test, the rule misses another kind: 8,486 of the 17,274 not found articles had one impression a day or more, or clicks, so they were in the group that waits.
 
 ## 6. Interpretation
 
 - **The last week is worth the wait on average.** It adds 13.5 points in the eight months that score, 17.2 in January and 11.2 in the final test. In three of the eight months it adds less than 2.
 - **The model leans on clicks and on what is normal for the client.** What is known when an article is created, like the search volume, adds almost nothing.
-- **An easy split flatters the model.** Over the rule it is 20.8 points ahead with a random split, 8.6 with hidden clients, and 4.9 if it also learns only from the past.
+- **An easy split flatters the model.** In the four months with a past to learn from, it is 20.8 points over the rule with a random split, 8.6 with hidden clients, and 4.9 if it also learns only from the past.
 - **My first guess was wrong.** I had said 14 days.
 - **Being ahead was not enough.** The model was over the rule in both closed months and passed its criterion in neither, so the rule stays.
 
