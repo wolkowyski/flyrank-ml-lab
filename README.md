@@ -9,7 +9,7 @@
 <a href="work/notebooks/capstone.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/test-link-dark.svg"><img src="docs/img/en/test-link-light.svg" alt="Read the test" height="46"></picture></a>
 <a href="https://colab.research.google.com/github/wolkowyski/flyrank-ml-lab/blob/main/work/notebooks/w01_research_question.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/colab-dark.svg"><img src="docs/img/en/colab-light.svg" alt="Open in Colab" height="46"></picture></a>
 
-118,955 articles, 75 variants of the model and two closed months, opened once each.
+118,955 articles, 75 variants of the model and two closed months, opened once each.<br>The whole study is in [the paper](https://wolkowyski.github.io/flyrank-ml-lab/), also as a [PDF](docs/paper.pdf).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/python-dark.svg"><img src="docs/img/stack/python-light.svg" alt="Python" height="34"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/jupyter-dark.svg"><img src="docs/img/stack/jupyter-light.svg" alt="Jupyter" height="34"></picture>
@@ -56,9 +56,9 @@ An impression is one time that Google shows the article to someone. The first tw
   <img src="docs/img/en/days-light.svg" alt="Lost articles that the model detects: 34% after 7 days, 44% after 14, 48% after 21 and 54% after 28" width="100%">
 </picture></p>
 
-In the eight months used to choose the model, each week of waiting detects more. I had guessed 14 days, and it did not hold. The rule needs the wait too: on day 28 it detects 13.5 points more than on day 21.
+In the eight months used to choose the model, each week of waiting detects more. I had guessed 14 days, and it did not hold. The rule needs the wait too: on day 28 it detects 13.5 points more than on day 21. That is an average: in three of the eight months the last week added less than 2 points, and 28 days are the longest wait I tried.
 
-June 2026 was the last closed month. There the rule gained 11.2 points in the last week, so the wait holds. After 7 days the model was 7.5 points ahead of the rule, with an interval from -7.8 to 23.4, so a first warning is not proven. Both tests are in the [capstone](work/notebooks/capstone.ipynb).
+June 2026 was the last closed month. There the rule gained 11.2 points in the last week, so the wait holds. It is the only month with that criterion written before opening it. After 7 days the model was 7.5 points ahead of the rule, with an interval from -7.8 to 23.4, so a first warning is not proven. Both tests are in the [capstone](work/notebooks/capstone.ipynb).
 
 ## The model that fell short
 
@@ -71,7 +71,7 @@ I chose it among 75 variants, and in the eight months used to choose it, it dete
   <img src="docs/img/en/test-light.svg" alt="In the eight months used to choose it, the model detects 9.8 points more than the rule, with an interval from 4.6 to 16.2. In January 2026, opened once, 2.4 points, from -5.1 to 17.1. 5 were needed" width="100%">
 </picture></p>
 
-It got 2.4, so the rule stays. The bars show how much each result can change with other clients. The whole test is in [ML‑08](work/notebooks/w05_model.ipynb).
+It got 2.4, so the rule stays. And it had an advantage, because it could learn from later months of other clients: with only what was known on January 1, the two are level. The bars show how much each result can change with other clients. The whole test is in [ML‑08](work/notebooks/w05_model.ipynb).
 
 ## The notebooks
 
@@ -86,8 +86,10 @@ It got 2.4, so the rule stays. The bars show how much each result can change wit
 | ML‑09 | [The audit](work/notebooks/w06_validation_audit.ipynb) | 28 days to decide, and maybe 7 for a first warning |
 | ML‑10 | [The weekly plan](work/notebooks/w07_action_playbook.ipynb) | What an editor opens first, with 8.4 needed reviews of each 10 in the past months |
 | Capstone | [The final test](work/notebooks/capstone.ipynb) | 28 days held in June, and the warning of day 7 was not proven |
+| ML‑11 | [The paper](https://wolkowyski.github.io/flyrank-ml-lab/) | The whole study, with the theory, the proofs and what was looked at after the tests |
+| Supplement | [A second look](work/notebooks/supplement.ipynb) | Where the last week comes from, and what the model leans on |
 
-ML‑11 and ML‑12 are in progress.
+ML‑12 is in progress.
 
 ## How it was measured
 

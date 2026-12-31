@@ -9,7 +9,7 @@
 <a href="work/notebooks/capstone.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/test-link-dark.svg"><img src="docs/img/es/test-link-light.svg" alt="Leer la prueba" height="46"></picture></a>
 <a href="https://colab.research.google.com/github/wolkowyski/flyrank-ml-lab/blob/main/work/notebooks/w01_research_question.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/colab-dark.svg"><img src="docs/img/es/colab-light.svg" alt="Abrir en Colab" height="46"></picture></a>
 
-118.955 artículos, 75 variantes del modelo y dos meses cerrados, abiertos una sola vez.
+118.955 artículos, 75 variantes del modelo y dos meses cerrados, abiertos una sola vez.<br>El estudio completo está en [el paper](https://wolkowyski.github.io/flyrank-ml-lab/), también en [PDF](docs/paper.pdf). Está en inglés.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/python-dark.svg"><img src="docs/img/stack/python-light.svg" alt="Python" height="34"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/stack/jupyter-dark.svg"><img src="docs/img/stack/jupyter-light.svg" alt="Jupyter" height="34"></picture>
@@ -56,9 +56,9 @@ Una impresión es una vez que Google le muestra el artículo a alguien. Los dos 
   <img src="docs/img/es/days-light.svg" alt="Artículos perdidos que detecta el modelo: 34% con 7 días, 44% con 14, 48% con 21 y 54% con 28" width="100%">
 </picture></p>
 
-En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. La regla también necesita la espera: el día 28 detecta 13,5 puntos más que el 21.
+En los ocho meses usados para elegir el modelo, cada semana de espera detecta más. Yo había apostado por 14 días, y no se cumplió. La regla también necesita la espera: el día 28 detecta 13,5 puntos más que el 21. Es un promedio: en tres de los ocho meses la última semana sumó menos de 2 puntos, y 28 días es la espera más larga que probé.
 
-Junio de 2026 fue el último mes cerrado. Ahí la regla ganó 11,2 puntos en la última semana, así que la espera se sostiene. Con 7 días el modelo le sacó 7,5 puntos a la regla, con un intervalo de -7,8 a 23,4, así que el primer aviso no quedó probado. Las dos pruebas están en el [capstone](work/notebooks/capstone.ipynb).
+Junio de 2026 fue el último mes cerrado. Ahí la regla ganó 11,2 puntos en la última semana, así que la espera se sostiene. Es el único mes con ese criterio escrito antes de abrirlo. Con 7 días el modelo le sacó 7,5 puntos a la regla, con un intervalo de -7,8 a 23,4, así que el primer aviso no quedó probado. Las dos pruebas están en el [capstone](work/notebooks/capstone.ipynb).
 
 ## El modelo que no alcanzó
 
@@ -71,7 +71,7 @@ Lo elegí entre 75 variantes, y en los ocho meses usados para elegirlo detectó 
   <img src="docs/img/es/test-light.svg" alt="En los ocho meses usados para elegirlo, el modelo detecta 9,8 puntos más que la regla, con un intervalo de 4,6 a 16,2. En enero de 2026, abierto una sola vez, 2,4 puntos, de -5,1 a 17,1. Hacían falta 5" width="100%">
 </picture></p>
 
-Sacó 2,4, así que queda la regla. Las barras muestran cuánto puede cambiar cada resultado con otros clientes. La prueba entera está en [ML‑08](work/notebooks/w05_model.ipynb).
+Sacó 2,4, así que queda la regla. Y tenía una ventaja, porque podía aprender de meses posteriores de otros clientes: con lo que se sabía el 1 de enero quedan iguales. Las barras muestran cuánto puede cambiar cada resultado con otros clientes. La prueba entera está en [ML‑08](work/notebooks/w05_model.ipynb).
 
 ## Los notebooks
 
@@ -88,8 +88,10 @@ Están en inglés, como las consignas.
 | ML‑09 | [La auditoría](work/notebooks/w06_validation_audit.ipynb) | 28 días para decidir, y quizás 7 para un primer aviso |
 | ML‑10 | [El plan semanal](work/notebooks/w07_action_playbook.ipynb) | Qué abre primero un editor, con 8,4 aciertos de cada 10 en los meses pasados |
 | Capstone | [La prueba final](work/notebooks/capstone.ipynb) | Los 28 días se sostuvieron en junio, y el aviso del día 7 no quedó probado |
+| ML‑11 | [El paper](https://wolkowyski.github.io/flyrank-ml-lab/) | El estudio completo, con la teoría, las demostraciones y lo que miré después de las pruebas |
+| Complemento | [Una segunda mirada](work/notebooks/supplement.ipynb) | De dónde sale la última semana, y qué usa el modelo |
 
-ML‑11 y ML‑12 están en curso.
+ML‑12 está en curso.
 
 ## Cómo se midió
 
